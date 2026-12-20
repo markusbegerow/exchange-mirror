@@ -20,15 +20,15 @@
 
 ## Features
 
-- 🔄 **Bidirectional sync** — meetings in Account A appear as mirror copies in Account B, and vice versa
-- 🧭 **System tray app** — runs quietly in the background with periodic automatic sync, no window to keep open
-- 🪪 **Deduplication-safe** — every mirror carries a hidden `MirrorSourceID` marker, so mirrors are never re-mirrored into infinite copies
-- 🙈 **Non-intrusive mirrors** — mirrored items are created as non-meeting entries with reminders disabled, so they never send invitations or trigger alerts
-- 🏷️ **Clearly marked** — mirrors get a configurable subject prefix (`[Mirror] `) and Outlook category (`Mirrored`) so they're easy to spot and filter
-- 🧪 **Dry-run mode** — preview exactly what would be created/updated/deleted before making any real changes
-- 📅 **Flexible sync window** — relative (past/future days) or fixed date range, automatically split into chunks to avoid Outlook COM timeouts on large ranges
-- 🧹 **Automatic cleanup** — deleted source meetings remove their mirror copies; orphaned mirrors are cleaned up safely, scoped per account direction
-- 🖥️ **No admin rights needed** — settings are saved to a per-user config file, so the app never needs to run elevated (which would break Outlook COM automation)
+- 🔄 **Bidirectional sync** - meetings in Account A appear as mirror copies in Account B, and vice versa
+- 🧭 **System tray app** - runs quietly in the background with periodic automatic sync, no window to keep open
+- 🪪 **Deduplication-safe** - every mirror carries a hidden `MirrorSourceID` marker, so mirrors are never re-mirrored into infinite copies
+- 🙈 **Non-intrusive mirrors** - mirrored items are created as non-meeting entries with reminders disabled, so they never send invitations or trigger alerts
+- 🏷️ **Clearly marked** - mirrors get a configurable subject prefix (`[Mirror] `) and Outlook category (`Mirrored`) so they're easy to spot and filter
+- 🧪 **Dry-run mode** - preview exactly what would be created/updated/deleted before making any real changes
+- 📅 **Flexible sync window** - relative (past/future days) or fixed date range, automatically split into chunks to avoid Outlook COM timeouts on large ranges
+- 🧹 **Automatic cleanup** - deleted source meetings remove their mirror copies; orphaned mirrors are cleaned up safely, scoped per account direction
+- 🖥️ **No admin rights needed** - settings are saved to a per-user config file, so the app never needs to run elevated (which would break Outlook COM automation)
 
 ## Quick Start
 
@@ -38,7 +38,7 @@
 4. The app appears as a blue sync icon in the system tray
 5. Right-click the tray icon to start/stop sync, view settings, or exit
 
-On first run, right-click the tray icon → **Settings...** to adjust your sync preferences — no need to hand-edit config files.
+On first run, right-click the tray icon → **Settings...** to adjust your sync preferences - no need to hand-edit config files.
 
 ## How Syncing Works
 
@@ -67,11 +67,11 @@ ACCOUNT_A = "user@company.com"
 ACCOUNT_B = "user@personal.com"
 ```
 
-You can verify your accounts by right-clicking the tray icon and choosing **Settings...** — it shows which accounts are configured and whether auto-detect is active, and includes a **Detect from Outlook** / **Test Connection** helper.
+You can verify your accounts by right-clicking the tray icon and choosing **Settings...** - it shows which accounts are configured and whether auto-detect is active, and includes a **Detect from Outlook** / **Test Connection** helper.
 
 ## Configuration (`config.py`)
 
-Most settings can be changed from the tray icon's **Settings...** dialog. Advanced users can also edit `config.py` directly — changes take effect on the next sync cycle (no restart needed).
+Most settings can be changed from the tray icon's **Settings...** dialog. Advanced users can also edit `config.py` directly - changes take effect on the next sync cycle (no restart needed).
 
 | Setting | Default | Description |
 |---------|---------|-------------|
@@ -87,7 +87,7 @@ Most settings can be changed from the tray icon's **Settings...** dialog. Advanc
 | `ACCOUNT_A` / `ACCOUNT_B` | *(empty)* | SMTP address or display name of accounts to sync (see Account Setup) |
 | `START_ON_WINDOWS_LOGIN` | `False` | Start Exchange Mirror automatically when Windows starts |
 
-The installer preserves your `config.py` edits during upgrades — it won't overwrite an existing config.
+The installer preserves your `config.py` edits during upgrades - it won't overwrite an existing config.
 
 ## Troubleshooting
 
@@ -101,11 +101,11 @@ The installer preserves your `config.py` edits during upgrades — it won't over
 **"ACCOUNT_A/B not found"**
 - The value in `config.py` doesn't match any Outlook account. Use the exact SMTP address or display name. Right-click tray → **Settings...** to see detected accounts
 
-**"Found N accounts — set ACCOUNT_A and ACCOUNT_B"**
+**"Found N accounts - set ACCOUNT_A and ACCOUNT_B"**
 - You have 3+ Outlook accounts and haven't told the app which two to sync. Set `ACCOUNT_A` and `ACCOUNT_B` in Settings or `config.py`
 
 **Sync doesn't seem to run**
-- Right-click the tray icon — if it says "Start Sync", sync is stopped. Click to start it
+- Right-click the tray icon - if it says "Start Sync", sync is stopped. Click to start it
 - Check `mirror.log` (Advanced tab → **Open Log**) for errors
 
 **Mirrors aren't appearing**
@@ -166,12 +166,14 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0 — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
-```
-Exchange Mirror
-Copyright (C) 2026  Markus Begerow
-```
+Copyright © 2026 Markus Begerow.
+
+See the [LICENSE](LICENSE) file for details.
+
+Third-party dependencies remain subject to their
+respective licenses.
 
 ## 🙋‍♂️ Get Involved
 
@@ -196,4 +198,4 @@ If you like this project, support further development with a repost or coffee:
 
 ---
 
-**Privacy Notice**: Exchange Mirror operates entirely locally via Outlook COM automation. No calendar data is sent to any external server — all sync happens directly between the two Outlook accounts already configured on your machine.
+**Privacy Notice**: Exchange Mirror operates entirely locally via Outlook COM automation. No calendar data is sent to any external server - all sync happens directly between the two Outlook accounts already configured on your machine.
